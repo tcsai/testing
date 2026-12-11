@@ -238,9 +238,17 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
         <div class="q">
           <div class="q-text">
             <label class="q-label" for="retained">Data kept after the project</label>
-            <p class="q-hint" id="retained-hint">Data archived once the project ends, for example to meet funder or publication requirements. Priced per year of the project duration.</p>
+            <p class="q-hint" id="retained-hint">Data archived once the project ends, for example to meet funder or publication requirements.</p>
           </div>
           <div class="field"><input id="retained" type="number" inputmode="decimal" min="0" step="any" aria-describedby="retained-hint"><span class="unit">TB</span></div>
+          <p class="err" hidden>Enter a number of 0 or more.</p>
+        </div>
+        <div class="q">
+          <div class="q-text">
+            <label class="q-label" for="retentionYears">Archiving period</label>
+            <p class="q-hint" id="retentionYears-hint">How long that data is kept after the project ends. Ten years is a common requirement.</p>
+          </div>
+          <div class="field"><input id="retentionYears" type="number" inputmode="decimal" min="0" step="any" aria-describedby="retentionYears-hint"><span class="unit">years</span></div>
           <p class="err" hidden>Enter a number of 0 or more.</p>
         </div>
       </section>
@@ -360,7 +368,7 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
           <h2 class="eyebrow" id="sum-h">Estimated total</h2>
           <span class="chip" id="sumChip" hidden>Custom rates</span>
         </div>
-        <div class="total" id="total">€19,900</div>
+        <div class="total" id="total">€20,500</div>
         <p class="total-sub" id="totalSub">4-year project. Indicative only; excludes software licenses.</p>
       </div>
       <ul class="lines" id="lines"></ul>
@@ -374,7 +382,7 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 </div>
 
 <div class="mbar" id="mbar">
-  <div><span class="eyebrow">Estimated total</span><strong id="mTotal">€19,900</strong></div>
+  <div><span class="eyebrow">Estimated total</span><strong id="mTotal">€20,500</strong></div>
   <a class="linkbtn" href="#summary">See breakdown</a>
 </div>
 
@@ -383,9 +391,9 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   const $ = (id) => document.getElementById(id);
 
   const DEFAULT_RATES = { storage: 150, archive: 50, cpu: 20, gpu: 250, secure: 2500, hosting: 200, support: 75 };
-  const EXAMPLE = { years: '4', storage: '5', retained: '2', cpu: '50000', gpu: '1000', support: '40', sensitive: 'yes', website: 'no' };
-  const BLANK = { years: '', storage: '', retained: '', cpu: '', gpu: '', support: '', sensitive: 'no', website: 'no' };
-  const NUM_FIELDS = ['years', 'storage', 'retained', 'cpu', 'gpu', 'support'];
+  const EXAMPLE = { years: '4', storage: '5', retained: '2', retentionYears: '10', cpu: '50000', gpu: '1000', support: '40', sensitive: 'yes', website: 'no' };
+  const BLANK = { years: '', storage: '', retained: '', retentionYears: '10', cpu: '', gpu: '', support: '', sensitive: 'no', website: 'no' };
+  const NUM_FIELDS = ['years', 'storage', 'retained', 'retentionYears', 'cpu', 'gpu', 'support'];
   const TOGGLES = ['sensitive', 'website'];
   const RATE_KEYS = Object.keys(DEFAULT_RATES);
   const STORE_KEY = 'research-infra-calc-v1';
@@ -401,8 +409,8 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
       cost: (v, r) => v.storage * v.years * r.storage,
       calc: (v, r) => v.storage ? `${num.format(v.storage)} TB × ${yrs(v.years)} × ${eur2.format(r.storage)} per TB per year` : 'No active data entered' },
     { name: 'Data retention & archiving',
-      cost: (v, r) => v.retained * v.years * r.archive,
-      calc: (v, r) => v.retained ? `${num.format(v.retained)} TB × ${yrs(v.years)} × ${eur2.format(r.archive)} per TB per year` : 'No archived data entered' },
+      cost: (v, r) => v.retained * v.retentionYears * r.archive,
+      calc: (v, r) => v.retained ? `${num.format(v.retained)} TB × ${yrs(v.retentionYears)} × ${eur2.format(r.archive)} per TB per year` : 'No archived data entered' },
     { name: 'Compute',
       cost: (v, r) => (v.cpu / 1000) * r.cpu,
       calc: (v, r) => v.cpu ? `${num.format(v.cpu)} core-hours × ${eur2.format(r.cpu)} per 1,000` : 'No CPU compute entered' },
@@ -423,7 +431,7 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(STORE_KEY));
-      if (s && s.v && s.r) { delete s.v.retentionYears; return { v: { ...BLANK, ...s.v }, r: { ...DEFAULT_RATES, ...s.r }, example: !!s.example }; }
+      if (s && s.v && s.r) return { v: { ...BLANK, ...s.v }, r: { ...DEFAULT_RATES, ...s.r }, example: !!s.example };
     } catch (e) {}
     return null;
   }
@@ -477,8 +485,8 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     $('mTotal').textContent = eur0.format(total);
 
     const sub = $('totalSub');
-    const needsYears = v.years === 0 && (v.storage > 0 || v.retained > 0 || v.sensitive === 'yes' || v.website === 'yes');
-    if (needsYears) sub.textContent = 'Enter the project duration to include storage, archiving, the secure environment and hosting.';
+    const needsYears = v.years === 0 && (v.storage > 0 || v.sensitive === 'yes' || v.website === 'yes');
+    if (needsYears) sub.textContent = 'Enter the project duration to include storage, the secure environment and hosting.';
     else if (v.years > 0) sub.textContent = `${num.format(v.years)}-year project. Indicative only; excludes software licenses.`;
     else sub.textContent = 'Indicative only; excludes software licenses.';
     sub.classList.toggle('warn', needsYears);
