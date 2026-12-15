@@ -116,8 +116,13 @@ rates:
 
 clearAnswers: Clear answers
 
-# Notes at the bottom of the page. Each line starting with "- " is one bullet:
-# add or remove lines to add or remove bullets.
+# Notes at the bottom of the page. Each bullet is one line, written like this:
+#
+# - "The text of the note, in double quotes."
+#
+# Start the line with two spaces, then a dash and a space, exactly like the
+# bullets below, and keep the double quotes around the text. To add a bullet,
+# copy an existing line and change its text; to remove one, delete its line.
 notes:
   heading: Please note
   items:

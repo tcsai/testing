@@ -335,6 +335,16 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
         <h2 id="g-notes">{{ t.notes.heading | escape }}</h2>
         <ul>
           {%- for item in t.notes.items %}
+          {%- comment %}
+            Stop the build if a note is not plain text, for example because a
+            colon in a note without quotes turned it into a name and a value.
+          {% endcomment %}
+          {%- assign item_json = item | jsonify %}
+          {%- assign item_start = item_json | slice: 0 %}
+          {%- if item_start != '"' %}
+            {%- assign problem = "note " | append: forloop.index | append: " in _data/text.yml is not plain text: put its text in double quotes" %}
+            {{- t.notes[problem] }}
+          {%- endif %}
           <li>{{ item }}</li>
           {%- endfor %}
         </ul>
