@@ -121,12 +121,12 @@ clearAnswers: Clear answers
 notes:
   heading: Please note
   items:
-- This calculator aims to give the most accurate possible estimate of infrastructure costs for grant applications.
-- Whether infrastructure costs are eligible for reimbursement depends on the specific subsidy conditions. The project support officers and/or project controllers can provide you with further information on this.
-- The services listed are indicative: their inclusion does not guarantee they are available at Tilburg University.
-- Infrastructure costs are currently subject to significant market fluctuations, so treat the estimate as indicative; it may change over time. Actual costs can vary with hardware prices, cloud provider pricing, energy costs, licensing fees and other market conditions.
-- Software license costs are not included. Coordinate these with your information manager.
-- The cost estimate has not been verified by F&C, and no rights may be derived from it.
+This calculator aims to give the most accurate possible estimate of infrastructure costs for grant applications.
+Whether infrastructure costs are eligible for reimbursement depends on the specific subsidy conditions. The project support officers and/or project controllers can provide you with further information on this.
+The services listed are indicative: their inclusion does not guarantee they are available at Tilburg University.
+Infrastructure costs are currently subject to significant market fluctuations, so treat the estimate as indicative; it may change over time. Actual costs can vary with hardware prices, cloud provider pricing, energy costs, licensing fees and other market conditions.
+Software license costs are not included. Coordinate these with your information manager.
+The cost estimate has not been verified by F&C, and no rights may be derived from it.
  
 # The cost summary
 summary:
