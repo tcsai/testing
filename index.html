@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Estimate a research project's infrastructure costs for a grant application: data storage, archiving, computing, a secure research environment, website hosting and research support.">
+<!-- The page title and description are set from text.js; these copies are only fallbacks. -->
 <title>Research Infrastructure Calculator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,203 +194,166 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   * { transition: none !important; }
 }
 </style>
+<script src="text.js"></script>
 </head>
 <body>
+<!-- All text on this page comes from text.js: edit the wording there, not here. -->
 
 <div class="wrap">
   <header class="top">
-    <h1>Research Infrastructure Calculator</h1>
-    <p class="lede">Estimate a research project's infrastructure costs for a grant application: data storage, computing and research support. Answer the questions below and the estimate updates as you type.</p>
+    <h1 data-t="page.title"></h1>
+    <p class="lede" data-t-html="page.intro"></p>
   </header>
 
   <div class="layout">
     <form id="calc" novalidate>
       <div class="notice" id="exampleNote">
-        <span>Example values are filled in. Replace them with your project's numbers.</span>
-        <button type="button" class="linkbtn" data-clear>Clear example values</button>
+        <span data-t="notices.example"></span>
+        <button type="button" class="linkbtn" data-clear data-t="notices.clearExample"></button>
       </div>
       <div class="notice" id="undoNote" hidden>
-        <span>All answers cleared.</span>
-        <button type="button" class="linkbtn" id="undo">Undo</button>
+        <span data-t="notices.cleared"></span>
+        <button type="button" class="linkbtn" id="undo" data-t="notices.undo"></button>
       </div>
 
       <section class="group" aria-labelledby="g-project">
-        <h2 id="g-project">Project</h2>
-        <div class="q">
-          <div class="q-text">
-            <label class="q-label" for="years">Project duration</label>
-            <p class="q-hint" id="years-hint">From the start to the end of the project.</p>
-          </div>
-          <div class="field"><input id="years" type="number" inputmode="decimal" min="0" step="any" aria-describedby="years-hint"><span class="unit">years</span></div>
-          <p class="err" hidden>Enter a number of 0 or more.</p>
-        </div>
+        <h2 id="g-project" data-t="headings.project"></h2>
+        <div class="q" data-number="years"></div>
       </section>
 
       <section class="group" aria-labelledby="g-data">
-        <h2 id="g-data">Data</h2>
-        <div class="q">
-          <div class="q-text">
-            <label class="q-label" for="storage">Active research data</label>
-            <p class="q-hint" id="storage-hint">Data stored and worked on while the project runs.</p>
-          </div>
-          <div class="field"><input id="storage" type="number" inputmode="decimal" min="0" step="any" aria-describedby="storage-hint"><span class="unit">TB</span></div>
-          <p class="err" hidden>Enter a number of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text">
-            <label class="q-label" for="retained">Data kept after the project</label>
-            <p class="q-hint" id="retained-hint">Data archived once the project ends, for example to meet funder or publication requirements.</p>
-          </div>
-          <div class="field"><input id="retained" type="number" inputmode="decimal" min="0" step="any" aria-describedby="retained-hint"><span class="unit">TB</span></div>
-          <p class="err" hidden>Enter a number of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text">
-            <label class="q-label" for="retentionYears">Archiving period</label>
-            <p class="q-hint" id="retentionYears-hint">How long that data is kept after the project ends. Ten years is a common requirement.</p>
-          </div>
-          <div class="field"><input id="retentionYears" type="number" inputmode="decimal" min="0" step="any" aria-describedby="retentionYears-hint"><span class="unit">years</span></div>
-          <p class="err" hidden>Enter a number of 0 or more.</p>
-        </div>
+        <h2 id="g-data" data-t="headings.data"></h2>
+        <div class="q" data-number="storage"></div>
+        <div class="q" data-number="retained"></div>
+        <div class="q" data-number="retentionYears"></div>
       </section>
 
       <section class="group" aria-labelledby="g-compute">
-        <h2 id="g-compute">Computing</h2>
-        <div class="q">
-          <div class="q-text">
-            <label class="q-label" for="cpu">CPU compute</label>
-            <p class="q-hint" id="cpu-hint">Total core-hours on the computing cluster. One core running for one hour is one core-hour.</p>
-          </div>
-          <div class="field"><input id="cpu" type="number" inputmode="decimal" min="0" step="any" aria-describedby="cpu-hint"><span class="unit">core-hours</span></div>
-          <p class="err" hidden>Enter a number of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text">
-            <label class="q-label" for="gpu">GPU compute</label>
-            <p class="q-hint" id="gpu-hint">For AI and machine-learning work. One GPU running for one hour is one GPU-hour.</p>
-          </div>
-          <div class="field"><input id="gpu" type="number" inputmode="decimal" min="0" step="any" aria-describedby="gpu-hint"><span class="unit">GPU-hours</span></div>
-          <p class="err" hidden>Enter a number of 0 or more.</p>
-        </div>
+        <h2 id="g-compute" data-t="headings.computing"></h2>
+        <div class="q" data-number="cpu"></div>
+        <div class="q" data-number="gpu"></div>
       </section>
 
       <section class="group" aria-labelledby="g-services">
-        <h2 id="g-services">Services</h2>
-        <div class="q">
-          <div class="q-text">
-            <span class="q-label" id="sensitive-l">Sensitive, confidential or personal data</span>
-            <p class="q-hint" id="sensitive-hint">If yes, the project needs the secure research environment for its full duration.</p>
-          </div>
-          <div class="seg" role="radiogroup" aria-labelledby="sensitive-l" aria-describedby="sensitive-hint">
-            <input type="radio" id="sensitive-no" name="sensitive" value="no"><label for="sensitive-no">No</label>
-            <input type="radio" id="sensitive-yes" name="sensitive" value="yes"><label for="sensitive-yes">Yes</label>
-          </div>
-        </div>
-        <div class="q">
-          <div class="q-text">
-            <span class="q-label" id="website-l">Project website</span>
-            <p class="q-hint" id="website-hint">Hosted for the full project duration.</p>
-          </div>
-          <div class="seg" role="radiogroup" aria-labelledby="website-l" aria-describedby="website-hint">
-            <input type="radio" id="website-no" name="website" value="no"><label for="website-no">No</label>
-            <input type="radio" id="website-yes" name="website" value="yes"><label for="website-yes">Yes</label>
-          </div>
-        </div>
-        <div class="q">
-          <div class="q-text">
-            <label class="q-label" for="support">Research support</label>
-            <p class="q-hint" id="support-hint">Hours of help from research support staff.</p>
-          </div>
-          <div class="field"><input id="support" type="number" inputmode="decimal" min="0" step="any" aria-describedby="support-hint"><span class="unit">hours</span></div>
-          <p class="err" hidden>Enter a number of 0 or more.</p>
-        </div>
+        <h2 id="g-services" data-t="headings.services"></h2>
+        <div class="q" data-toggle="sensitive"></div>
+        <div class="q" data-toggle="website"></div>
+        <div class="q" data-number="support"></div>
       </section>
 
       <details class="group rates" id="rates">
         <summary>
-          <span class="rates-title">Rates <span class="rates-sub">Prices used for the estimate</span> <span class="chip" id="ratesChip" hidden>Changed</span></span>
+          <span class="rates-title"><span data-t="rates.title"></span> <span class="rates-sub" data-t="rates.subtitle"></span> <span class="chip" id="ratesChip" data-t="rates.changed" hidden></span></span>
         </summary>
-        <p class="rates-intro">Edit a price to see how it affects the total. Your changes are kept in this browser.</p>
-        <div class="q">
-          <div class="q-text"><label class="q-label" for="rate-storage">Storage</label></div>
-          <div class="field"><span class="pre">€</span><input id="rate-storage" type="number" inputmode="decimal" min="0" step="any"><span class="unit">per TB per year</span></div>
-          <p class="err" hidden>Enter a price of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text"><label class="q-label" for="rate-archive">Data retention &amp; archiving</label></div>
-          <div class="field"><span class="pre">€</span><input id="rate-archive" type="number" inputmode="decimal" min="0" step="any"><span class="unit">per TB per year</span></div>
-          <p class="err" hidden>Enter a price of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text"><label class="q-label" for="rate-cpu">CPU compute</label></div>
-          <div class="field"><span class="pre">€</span><input id="rate-cpu" type="number" inputmode="decimal" min="0" step="any"><span class="unit">per 1,000 core-hours</span></div>
-          <p class="err" hidden>Enter a price of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text"><label class="q-label" for="rate-gpu">GPU compute</label></div>
-          <div class="field"><span class="pre">€</span><input id="rate-gpu" type="number" inputmode="decimal" min="0" step="any"><span class="unit">per 100 GPU-hours</span></div>
-          <p class="err" hidden>Enter a price of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text"><label class="q-label" for="rate-secure">Secure research environment</label></div>
-          <div class="field"><span class="pre">€</span><input id="rate-secure" type="number" inputmode="decimal" min="0" step="any"><span class="unit">per year</span></div>
-          <p class="err" hidden>Enter a price of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text"><label class="q-label" for="rate-hosting">Website hosting</label></div>
-          <div class="field"><span class="pre">€</span><input id="rate-hosting" type="number" inputmode="decimal" min="0" step="any"><span class="unit">per year</span></div>
-          <p class="err" hidden>Enter a price of 0 or more.</p>
-        </div>
-        <div class="q">
-          <div class="q-text"><label class="q-label" for="rate-support">Research support</label></div>
-          <div class="field"><span class="pre">€</span><input id="rate-support" type="number" inputmode="decimal" min="0" step="any"><span class="unit">per hour</span></div>
-          <p class="err" hidden>Enter a price of 0 or more.</p>
-        </div>
-        <div class="rates-actions"><button type="button" class="btn" id="resetRates">Restore default rates</button></div>
+        <p class="rates-intro" data-t-html="rates.intro"></p>
+        <div class="q" data-rate="storage"></div>
+        <div class="q" data-rate="archive"></div>
+        <div class="q" data-rate="cpu"></div>
+        <div class="q" data-rate="gpu"></div>
+        <div class="q" data-rate="secure"></div>
+        <div class="q" data-rate="hosting"></div>
+        <div class="q" data-rate="support"></div>
+        <div class="rates-actions"><button type="button" class="btn" id="resetRates" data-t="rates.reset"></button></div>
       </details>
 
       <div class="form-foot">
-        <button type="button" class="btn" data-clear>Clear answers</button>
+        <button type="button" class="btn" data-clear data-t="clearAnswers"></button>
       </div>
 
       <section class="notes" aria-labelledby="g-notes">
-        <h2 id="g-notes">Please note</h2>
-        <ul>
-          <li>This calculator aims to give the most accurate possible estimate of infrastructure costs for grant applications. The services listed are indicative: their inclusion does not guarantee they are available at Tilburg University.</li>
-          <li>Infrastructure costs are currently subject to significant market fluctuations, so treat the estimate as indicative; it may change over time. Actual costs can vary with hardware prices, cloud provider pricing, energy costs, licensing fees and other market conditions.</li>
-          <li>Software license costs are not included. Coordinate these with your information manager.</li>
-        </ul>
+        <h2 id="g-notes" data-t="notes.heading"></h2>
+        <ul data-t-list="notes.items"></ul>
       </section>
     </form>
 
     <aside class="summary" id="summary" aria-labelledby="sum-h">
       <div>
         <div class="sum-head">
-          <h2 class="eyebrow" id="sum-h">Estimated total</h2>
-          <span class="chip" id="sumChip" hidden>Custom rates</span>
+          <h2 class="eyebrow" id="sum-h" data-t="summary.heading"></h2>
+          <span class="chip" id="sumChip" data-t="summary.customRates" hidden></span>
         </div>
-        <div class="total" id="total">€20,500</div>
-        <p class="total-sub" id="totalSub">4-year project. Indicative only; excludes software licenses.</p>
+        <div class="total" id="total"></div>
+        <p class="total-sub" id="totalSub"></p>
       </div>
       <ul class="lines" id="lines"></ul>
       <div class="summary-actions">
-        <button type="button" class="btn primary" id="copy">Copy breakdown</button>
+        <button type="button" class="btn primary" id="copy" data-t="summary.copy"></button>
         <p class="status" id="copyStatus" role="status"></p>
-        <textarea id="copyFallback" hidden readonly aria-label="Cost breakdown as text"></textarea>
+        <textarea id="copyFallback" hidden readonly data-t-label="summary.copyBoxLabel"></textarea>
       </div>
     </aside>
   </div>
 </div>
 
 <div class="mbar" id="mbar">
-  <div><span class="eyebrow">Estimated total</span><strong id="mTotal">€20,500</strong></div>
-  <a class="linkbtn" href="#summary">See breakdown</a>
+  <div><span class="eyebrow" data-t="summary.heading"></span><strong id="mTotal"></strong></div>
+  <a class="linkbtn" href="#summary" data-t="summary.seeBreakdown"></a>
 </div>
 
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+  // ---- Text (from text.js) ----
+  const TEXT = window.CALCULATOR_TEXT;
+  if (!TEXT) {
+    document.body.innerHTML = '<p style="padding:24px;font:16px/1.5 system-ui,sans-serif;max-width:60ch">The calculator could not load its text file, text.js. If it was just edited, check it for a missing quote or comma: the browser\'s developer console names the line.</p>';
+    return;
+  }
+  // t('a.b.c', { x: 1 }) returns the text at TEXT.a.b.c with {x} filled in.
+  // A missing text shows as [a.b.c] so it is easy to spot on the page.
+  function t(path, vars) {
+    const s = path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), TEXT);
+    if (typeof s !== 'string') { console.warn('text.js has no text for "' + path + '"'); return '[' + path + ']'; }
+    return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : s;
+  }
+
+  // ---- Page structure ----
+  // Question rows are built here; their wording comes from text.js.
+  document.querySelectorAll('[data-number]').forEach((q) => {
+    const k = q.dataset.number;
+    q.innerHTML = `
+      <div class="q-text">
+        <label class="q-label" for="${k}" data-t="questions.${k}.label"></label>
+        <p class="q-hint" id="${k}-hint" data-t-html="questions.${k}.hint"></p>
+      </div>
+      <div class="field"><input id="${k}" type="number" inputmode="decimal" min="0" step="any" aria-describedby="${k}-hint"><span class="unit" data-t="questions.${k}.unit"></span></div>
+      <p class="err" hidden data-t="errors.number"></p>`;
+  });
+  document.querySelectorAll('[data-toggle]').forEach((q) => {
+    const k = q.dataset.toggle;
+    q.innerHTML = `
+      <div class="q-text">
+        <span class="q-label" id="${k}-l" data-t="questions.${k}.label"></span>
+        <p class="q-hint" id="${k}-hint" data-t-html="questions.${k}.hint"></p>
+      </div>
+      <div class="seg" role="radiogroup" aria-labelledby="${k}-l" aria-describedby="${k}-hint">
+        <input type="radio" id="${k}-no" name="${k}" value="no"><label for="${k}-no" data-t="choices.no"></label>
+        <input type="radio" id="${k}-yes" name="${k}" value="yes"><label for="${k}-yes" data-t="choices.yes"></label>
+      </div>`;
+  });
+  document.querySelectorAll('[data-rate]').forEach((q) => {
+    const k = q.dataset.rate;
+    q.innerHTML = `
+      <div class="q-text"><label class="q-label" for="rate-${k}" data-t="rates.${k}.label"></label></div>
+      <div class="field"><span class="pre">€</span><input id="rate-${k}" type="number" inputmode="decimal" min="0" step="any"><span class="unit" data-t="rates.${k}.unit"></span></div>
+      <p class="err" hidden data-t="errors.price"></p>`;
+  });
+
+  // Put the text into the page
+  document.title = t('page.title');
+  document.querySelector('meta[name="description"]').content = t('page.description');
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll('[data-t-html]').forEach((el) => { el.innerHTML = t(el.dataset.tHtml); });
+  document.querySelectorAll('[data-t-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.tLabel)); });
+  document.querySelectorAll('[data-t-list]').forEach((el) => {
+    const path = el.dataset.tList;
+    const items = path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), TEXT);
+    el.innerHTML = Array.isArray(items) ? items.map((s) => `<li>${s}</li>`).join('') : `<li>[${esc(path)}]</li>`;
+  });
+
+  // ---- Prices and calculations ----
   const DEFAULT_RATES = { storage: 150, archive: 50, cpu: 20, gpu: 250, secure: 2500, hosting: 200, support: 75 };
   const EXAMPLE = { years: '4', storage: '5', retained: '2', retentionYears: '10', cpu: '50000', gpu: '1000', support: '40', sensitive: 'yes', website: 'no' };
   const BLANK = { years: '', storage: '', retained: '', retentionYears: '10', cpu: '', gpu: '', support: '', sensitive: 'no', website: 'no' };
@@ -401,31 +365,32 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   const eur0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 });
   const eur2 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 });
   const num = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
-  const yrs = (n) => (n === 1 ? '1 year' : num.format(n) + ' years');
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const yrs = (n) => (n === 1 ? t('duration.one') : t('duration.many', { n: num.format(n) }));
 
+  // One entry per cost line; its name and explanation are under costs.<key> in text.js.
+  // `vars` gives the values for the {placeholders}, or nothing when the cost does not apply.
   const SERVICES = [
-    { name: 'Storage',
+    { key: 'storage',
       cost: (v, r) => v.storage * v.years * r.storage,
-      calc: (v, r) => v.storage ? `${num.format(v.storage)} TB × ${yrs(v.years)} × ${eur2.format(r.storage)} per TB per year` : 'No active data entered' },
-    { name: 'Data retention & archiving',
+      vars: (v, r) => v.storage && { tb: num.format(v.storage), years: yrs(v.years), rate: eur2.format(r.storage) } },
+    { key: 'archive',
       cost: (v, r) => v.retained * v.retentionYears * r.archive,
-      calc: (v, r) => v.retained ? `${num.format(v.retained)} TB × ${yrs(v.retentionYears)} × ${eur2.format(r.archive)} per TB per year` : 'No archived data entered' },
-    { name: 'Compute',
+      vars: (v, r) => v.retained && { tb: num.format(v.retained), years: yrs(v.retentionYears), rate: eur2.format(r.archive) } },
+    { key: 'cpu',
       cost: (v, r) => (v.cpu / 1000) * r.cpu,
-      calc: (v, r) => v.cpu ? `${num.format(v.cpu)} core-hours × ${eur2.format(r.cpu)} per 1,000` : 'No CPU compute entered' },
-    { name: 'GPU compute',
+      vars: (v, r) => v.cpu && { hours: num.format(v.cpu), rate: eur2.format(r.cpu) } },
+    { key: 'gpu',
       cost: (v, r) => (v.gpu / 100) * r.gpu,
-      calc: (v, r) => v.gpu ? `${num.format(v.gpu)} GPU-hours × ${eur2.format(r.gpu)} per 100` : 'No GPU compute entered' },
-    { name: 'Secure research environment',
+      vars: (v, r) => v.gpu && { hours: num.format(v.gpu), rate: eur2.format(r.gpu) } },
+    { key: 'secure',
       cost: (v, r) => (v.sensitive === 'yes' ? v.years * r.secure : 0),
-      calc: (v, r) => v.sensitive === 'yes' ? `${yrs(v.years)} × ${eur2.format(r.secure)} per year` : 'Not needed: no sensitive data' },
-    { name: 'Website hosting',
+      vars: (v, r) => v.sensitive === 'yes' && { years: yrs(v.years), rate: eur2.format(r.secure) } },
+    { key: 'hosting',
       cost: (v, r) => (v.website === 'yes' ? v.years * r.hosting : 0),
-      calc: (v, r) => v.website === 'yes' ? `${yrs(v.years)} × ${eur2.format(r.hosting)} per year` : 'No website' },
-    { name: 'Research support',
+      vars: (v, r) => v.website === 'yes' && { years: yrs(v.years), rate: eur2.format(r.hosting) } },
+    { key: 'support',
       cost: (v, r) => v.support * r.support,
-      calc: (v, r) => v.support ? `${num.format(v.support)} hours × ${eur2.format(r.support)} per hour` : 'No support hours entered' },
+      vars: (v, r) => v.support && { hours: num.format(v.support), rate: eur2.format(r.support) } },
   ];
 
   function load() {
@@ -477,7 +442,14 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     TOGGLES.forEach((k) => { v[k] = $(k + '-yes').checked ? 'yes' : 'no'; });
     RATE_KEYS.forEach((k) => { const el = $('rate-' + k); const { x, bad } = readNum(el); r[k] = x; mark(el, bad); });
 
-    const items = SERVICES.map((s) => ({ name: s.name, amount: s.cost(v, r), detail: s.calc(v, r) }));
+    const items = SERVICES.map((s) => {
+      const vars = s.vars(v, r);
+      return {
+        name: t(`costs.${s.key}.name`),
+        amount: s.cost(v, r),
+        detail: vars ? t(`costs.${s.key}.calc`, vars) : t(`costs.${s.key}.none`),
+      };
+    });
     const total = items.reduce((a, i) => a + i.amount, 0);
     last = { items, total };
 
@@ -486,9 +458,9 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
     const sub = $('totalSub');
     const needsYears = v.years === 0 && (v.storage > 0 || v.sensitive === 'yes' || v.website === 'yes');
-    if (needsYears) sub.textContent = 'Enter the project duration to include storage, the secure environment and hosting.';
-    else if (v.years > 0) sub.textContent = `${num.format(v.years)}-year project. Indicative only; excludes software licenses.`;
-    else sub.textContent = 'Indicative only; excludes software licenses.';
+    if (needsYears) sub.textContent = t('summary.needsDuration');
+    else if (v.years > 0) sub.textContent = t('summary.withDuration', { years: num.format(v.years) });
+    else sub.textContent = t('summary.withoutDuration');
     sub.classList.toggle('warn', needsYears);
 
     $('lines').innerHTML = items.map((i) => {
@@ -507,10 +479,10 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   }
 
   function breakdownText() {
-    const rows = [['Service', 'Calculation', 'Cost (EUR)']];
+    const rows = [[t('breakdown.service'), t('breakdown.calculation'), t('breakdown.cost')]];
     last.items.forEach((i) => rows.push([i.name, i.detail, Math.round(i.amount)]));
-    rows.push(['Total', '', Math.round(last.total)]);
-    return rows.map((r) => r.join('\t')).join('\n') + '\n\nIndicative estimate: actual costs may vary with market conditions. Software license costs are not included.';
+    rows.push([t('breakdown.total'), '', Math.round(last.total)]);
+    return rows.map((r) => r.join('\t')).join('\n') + '\n\n' + t('breakdown.footer');
   }
 
   const form = $('calc');
@@ -553,13 +525,13 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
     try {
       await navigator.clipboard.writeText(text);
       ta.hidden = true;
-      status.textContent = 'Copied as a table. Paste it into a spreadsheet or an email.';
+      status.textContent = t('summary.copied');
     } catch (e) {
       ta.value = text;
       ta.hidden = false;
       ta.focus();
       ta.select();
-      status.textContent = 'Press Ctrl+C (or ⌘C) to copy the selected text.';
+      status.textContent = t('summary.copyManually');
     }
   });
 
