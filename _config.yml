@@ -1,0 +1,6 @@
+# Settings for building this site with Jekyll on GitHub Pages.
+
+# Stop the build if the page refers to a text that _data/text.yml lacks.
+# The live page then keeps its previous version instead of showing a gap.
+liquid:
+  strict_variables: true

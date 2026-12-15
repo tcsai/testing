@@ -1,11 +1,15 @@
+---
+# Jekyll fills in the text from _data/text.yml when GitHub Pages builds the site.
+layout: null
+---
+{%- assign t = site.data.text -%}
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Estimate a research project's infrastructure costs for a grant application: data storage, archiving, computing, a secure research environment, website hosting and research support.">
-<!-- The page title and description are set from text.js; these copies are only fallbacks. -->
-<title>Research Infrastructure Calculator</title>
+<meta name="description" content="{{ t.page.description | escape }}">
+<title>{{ t.page.title | escape }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -194,164 +198,195 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   * { transition: none !important; }
 }
 </style>
-<script src="text.js"></script>
 </head>
 <body>
-<!-- All text on this page comes from text.js: edit the wording there, not here. -->
+<!-- The wording on this page comes from _data/text.yml: edit it there, not here. -->
 
 <div class="wrap">
   <header class="top">
-    <h1 data-t="page.title"></h1>
-    <p class="lede" data-t-html="page.intro"></p>
+    <h1>{{ t.page.title | escape }}</h1>
+    <p class="lede">{{ t.page.intro }}</p>
   </header>
 
   <div class="layout">
     <form id="calc" novalidate>
       <div class="notice" id="exampleNote">
-        <span data-t="notices.example"></span>
-        <button type="button" class="linkbtn" data-clear data-t="notices.clearExample"></button>
+        <span>{{ t.notices.example | escape }}</span>
+        <button type="button" class="linkbtn" data-clear>{{ t.notices.clearExample | escape }}</button>
       </div>
       <div class="notice" id="undoNote" hidden>
-        <span data-t="notices.cleared"></span>
-        <button type="button" class="linkbtn" id="undo" data-t="notices.undo"></button>
+        <span>{{ t.notices.cleared | escape }}</span>
+        <button type="button" class="linkbtn" id="undo">{{ t.notices.undo | escape }}</button>
       </div>
 
       <section class="group" aria-labelledby="g-project">
-        <h2 id="g-project" data-t="headings.project"></h2>
-        <div class="q" data-number="years"></div>
+        <h2 id="g-project">{{ t.headings.project | escape }}</h2>
+        <div class="q">
+          <div class="q-text">
+            <label class="q-label" for="years">{{ t.questions.years.label | escape }}</label>
+            <p class="q-hint" id="years-hint">{{ t.questions.years.hint }}</p>
+          </div>
+          <div class="field"><input id="years" type="number" inputmode="decimal" min="0" step="any" aria-describedby="years-hint"><span class="unit">{{ t.questions.years.unit | escape }}</span></div>
+          <p class="err" hidden>{{ t.errors.number | escape }}</p>
+        </div>
       </section>
 
       <section class="group" aria-labelledby="g-data">
-        <h2 id="g-data" data-t="headings.data"></h2>
-        <div class="q" data-number="storage"></div>
-        <div class="q" data-number="retained"></div>
-        <div class="q" data-number="retentionYears"></div>
+        <h2 id="g-data">{{ t.headings.data | escape }}</h2>
+        <div class="q">
+          <div class="q-text">
+            <label class="q-label" for="storage">{{ t.questions.storage.label | escape }}</label>
+            <p class="q-hint" id="storage-hint">{{ t.questions.storage.hint }}</p>
+          </div>
+          <div class="field"><input id="storage" type="number" inputmode="decimal" min="0" step="any" aria-describedby="storage-hint"><span class="unit">{{ t.questions.storage.unit | escape }}</span></div>
+          <p class="err" hidden>{{ t.errors.number | escape }}</p>
+        </div>
+        <div class="q">
+          <div class="q-text">
+            <label class="q-label" for="retained">{{ t.questions.retained.label | escape }}</label>
+            <p class="q-hint" id="retained-hint">{{ t.questions.retained.hint }}</p>
+          </div>
+          <div class="field"><input id="retained" type="number" inputmode="decimal" min="0" step="any" aria-describedby="retained-hint"><span class="unit">{{ t.questions.retained.unit | escape }}</span></div>
+          <p class="err" hidden>{{ t.errors.number | escape }}</p>
+        </div>
+        <div class="q">
+          <div class="q-text">
+            <label class="q-label" for="retentionYears">{{ t.questions.retentionYears.label | escape }}</label>
+            <p class="q-hint" id="retentionYears-hint">{{ t.questions.retentionYears.hint }}</p>
+          </div>
+          <div class="field"><input id="retentionYears" type="number" inputmode="decimal" min="0" step="any" aria-describedby="retentionYears-hint"><span class="unit">{{ t.questions.retentionYears.unit | escape }}</span></div>
+          <p class="err" hidden>{{ t.errors.number | escape }}</p>
+        </div>
       </section>
 
       <section class="group" aria-labelledby="g-compute">
-        <h2 id="g-compute" data-t="headings.computing"></h2>
-        <div class="q" data-number="cpu"></div>
-        <div class="q" data-number="gpu"></div>
+        <h2 id="g-compute">{{ t.headings.computing | escape }}</h2>
+        <div class="q">
+          <div class="q-text">
+            <label class="q-label" for="cpu">{{ t.questions.cpu.label | escape }}</label>
+            <p class="q-hint" id="cpu-hint">{{ t.questions.cpu.hint }}</p>
+          </div>
+          <div class="field"><input id="cpu" type="number" inputmode="decimal" min="0" step="any" aria-describedby="cpu-hint"><span class="unit">{{ t.questions.cpu.unit | escape }}</span></div>
+          <p class="err" hidden>{{ t.errors.number | escape }}</p>
+        </div>
+        <div class="q">
+          <div class="q-text">
+            <label class="q-label" for="gpu">{{ t.questions.gpu.label | escape }}</label>
+            <p class="q-hint" id="gpu-hint">{{ t.questions.gpu.hint }}</p>
+          </div>
+          <div class="field"><input id="gpu" type="number" inputmode="decimal" min="0" step="any" aria-describedby="gpu-hint"><span class="unit">{{ t.questions.gpu.unit | escape }}</span></div>
+          <p class="err" hidden>{{ t.errors.number | escape }}</p>
+        </div>
       </section>
 
       <section class="group" aria-labelledby="g-services">
-        <h2 id="g-services" data-t="headings.services"></h2>
-        <div class="q" data-toggle="sensitive"></div>
-        <div class="q" data-toggle="website"></div>
-        <div class="q" data-number="support"></div>
+        <h2 id="g-services">{{ t.headings.services | escape }}</h2>
+        <div class="q">
+          <div class="q-text">
+            <span class="q-label" id="sensitive-l">{{ t.questions.sensitive.label | escape }}</span>
+            <p class="q-hint" id="sensitive-hint">{{ t.questions.sensitive.hint }}</p>
+          </div>
+          <div class="seg" role="radiogroup" aria-labelledby="sensitive-l" aria-describedby="sensitive-hint">
+            <input type="radio" id="sensitive-no" name="sensitive" value="no"><label for="sensitive-no">{{ t.choices.no_answer | escape }}</label>
+            <input type="radio" id="sensitive-yes" name="sensitive" value="yes"><label for="sensitive-yes">{{ t.choices.yes_answer | escape }}</label>
+          </div>
+        </div>
+        <div class="q">
+          <div class="q-text">
+            <span class="q-label" id="website-l">{{ t.questions.website.label | escape }}</span>
+            <p class="q-hint" id="website-hint">{{ t.questions.website.hint }}</p>
+          </div>
+          <div class="seg" role="radiogroup" aria-labelledby="website-l" aria-describedby="website-hint">
+            <input type="radio" id="website-no" name="website" value="no"><label for="website-no">{{ t.choices.no_answer | escape }}</label>
+            <input type="radio" id="website-yes" name="website" value="yes"><label for="website-yes">{{ t.choices.yes_answer | escape }}</label>
+          </div>
+        </div>
+        <div class="q">
+          <div class="q-text">
+            <label class="q-label" for="support">{{ t.questions.support.label | escape }}</label>
+            <p class="q-hint" id="support-hint">{{ t.questions.support.hint }}</p>
+          </div>
+          <div class="field"><input id="support" type="number" inputmode="decimal" min="0" step="any" aria-describedby="support-hint"><span class="unit">{{ t.questions.support.unit | escape }}</span></div>
+          <p class="err" hidden>{{ t.errors.number | escape }}</p>
+        </div>
       </section>
 
       <details class="group rates" id="rates">
         <summary>
-          <span class="rates-title"><span data-t="rates.title"></span> <span class="rates-sub" data-t="rates.subtitle"></span> <span class="chip" id="ratesChip" data-t="rates.changed" hidden></span></span>
+          <span class="rates-title">{{ t.rates.title | escape }} <span class="rates-sub">{{ t.rates.subtitle | escape }}</span> <span class="chip" id="ratesChip" hidden>{{ t.rates.changed | escape }}</span></span>
         </summary>
-        <p class="rates-intro" data-t-html="rates.intro"></p>
-        <div class="q" data-rate="storage"></div>
-        <div class="q" data-rate="archive"></div>
-        <div class="q" data-rate="cpu"></div>
-        <div class="q" data-rate="gpu"></div>
-        <div class="q" data-rate="secure"></div>
-        <div class="q" data-rate="hosting"></div>
-        <div class="q" data-rate="support"></div>
-        <div class="rates-actions"><button type="button" class="btn" id="resetRates" data-t="rates.reset"></button></div>
+        <p class="rates-intro">{{ t.rates.intro }}</p>
+        {%- assign rate_keys = "storage,archive,cpu,gpu,secure,hosting,support" | split: "," %}
+        {%- for k in rate_keys %}
+        <div class="q">
+          <div class="q-text"><label class="q-label" for="rate-{{ k }}">{{ t.rates[k].label | escape }}</label></div>
+          <div class="field"><span class="pre">€</span><input id="rate-{{ k }}" type="number" inputmode="decimal" min="0" step="any"><span class="unit">{{ t.rates[k].unit | escape }}</span></div>
+          <p class="err" hidden>{{ t.errors.price | escape }}</p>
+        </div>
+        {%- endfor %}
+        <div class="rates-actions"><button type="button" class="btn" id="resetRates">{{ t.rates.reset | escape }}</button></div>
       </details>
 
       <div class="form-foot">
-        <button type="button" class="btn" data-clear data-t="clearAnswers"></button>
+        <button type="button" class="btn" data-clear>{{ t.clearAnswers | escape }}</button>
       </div>
 
       <section class="notes" aria-labelledby="g-notes">
-        <h2 id="g-notes" data-t="notes.heading"></h2>
-        <ul data-t-list="notes.items"></ul>
+        <h2 id="g-notes">{{ t.notes.heading | escape }}</h2>
+        <ul>
+          {%- for item in t.notes.items %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
       </section>
     </form>
 
     <aside class="summary" id="summary" aria-labelledby="sum-h">
       <div>
         <div class="sum-head">
-          <h2 class="eyebrow" id="sum-h" data-t="summary.heading"></h2>
-          <span class="chip" id="sumChip" data-t="summary.customRates" hidden></span>
+          <h2 class="eyebrow" id="sum-h">{{ t.summary.heading | escape }}</h2>
+          <span class="chip" id="sumChip" hidden>{{ t.summary.customRates | escape }}</span>
         </div>
         <div class="total" id="total"></div>
         <p class="total-sub" id="totalSub"></p>
       </div>
       <ul class="lines" id="lines"></ul>
       <div class="summary-actions">
-        <button type="button" class="btn primary" id="copy" data-t="summary.copy"></button>
+        <button type="button" class="btn primary" id="copy">{{ t.summary.copy | escape }}</button>
         <p class="status" id="copyStatus" role="status"></p>
-        <textarea id="copyFallback" hidden readonly data-t-label="summary.copyBoxLabel"></textarea>
+        <textarea id="copyFallback" hidden readonly aria-label="{{ t.summary.copyBoxLabel | escape }}"></textarea>
       </div>
     </aside>
   </div>
 </div>
 
 <div class="mbar" id="mbar">
-  <div><span class="eyebrow" data-t="summary.heading"></span><strong id="mTotal"></strong></div>
-  <a class="linkbtn" href="#summary" data-t="summary.seeBreakdown"></a>
+  <div><span class="eyebrow">{{ t.summary.heading | escape }}</span><strong id="mTotal"></strong></div>
+  <a class="linkbtn" href="#summary">{{ t.summary.seeBreakdown | escape }}</a>
 </div>
 
+{%- comment %}
+  The script also uses the texts below while the page is in use. Naming them here
+  makes the build stop if one is missing from _data/text.yml (see _config.yml).
+{% endcomment %}
+{%- assign check = t.summary.withDuration | append: t.summary.withoutDuration | append: t.summary.needsDuration | append: t.summary.copied | append: t.summary.copyManually | append: t.duration.one | append: t.duration.many | append: t.breakdown.service | append: t.breakdown.calculation | append: t.breakdown.cost | append: t.breakdown.total | append: t.breakdown.footer %}
+{%- for k in rate_keys %}{% assign check = t.costs[k].name | append: t.costs[k].calc | append: t.costs[k].none %}{% endfor %}
+<script>
+window.CALCULATOR_TEXT = {{ site.data.text | jsonify | replace: "</", "<\/" }};
+</script>
+{% raw %}
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-  // ---- Text (from text.js) ----
-  const TEXT = window.CALCULATOR_TEXT;
-  if (!TEXT) {
-    document.body.innerHTML = '<p style="padding:24px;font:16px/1.5 system-ui,sans-serif;max-width:60ch">The calculator could not load its text file, text.js. If it was just edited, check it for a missing quote or comma: the browser\'s developer console names the line.</p>';
-    return;
-  }
-  // t('a.b.c', { x: 1 }) returns the text at TEXT.a.b.c with {x} filled in.
-  // A missing text shows as [a.b.c] so it is easy to spot on the page.
+  // t('a.b.c', { x: 1 }) returns the text at a.b.c in _data/text.yml, with {x} filled in.
+  const TEXT = window.CALCULATOR_TEXT || {};
   function t(path, vars) {
     const s = path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), TEXT);
-    if (typeof s !== 'string') { console.warn('text.js has no text for "' + path + '"'); return '[' + path + ']'; }
+    if (typeof s !== 'string') { console.warn('_data/text.yml has no text for "' + path + '"'); return '[' + path + ']'; }
     return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)) : s;
   }
-
-  // ---- Page structure ----
-  // Question rows are built here; their wording comes from text.js.
-  document.querySelectorAll('[data-number]').forEach((q) => {
-    const k = q.dataset.number;
-    q.innerHTML = `
-      <div class="q-text">
-        <label class="q-label" for="${k}" data-t="questions.${k}.label"></label>
-        <p class="q-hint" id="${k}-hint" data-t-html="questions.${k}.hint"></p>
-      </div>
-      <div class="field"><input id="${k}" type="number" inputmode="decimal" min="0" step="any" aria-describedby="${k}-hint"><span class="unit" data-t="questions.${k}.unit"></span></div>
-      <p class="err" hidden data-t="errors.number"></p>`;
-  });
-  document.querySelectorAll('[data-toggle]').forEach((q) => {
-    const k = q.dataset.toggle;
-    q.innerHTML = `
-      <div class="q-text">
-        <span class="q-label" id="${k}-l" data-t="questions.${k}.label"></span>
-        <p class="q-hint" id="${k}-hint" data-t-html="questions.${k}.hint"></p>
-      </div>
-      <div class="seg" role="radiogroup" aria-labelledby="${k}-l" aria-describedby="${k}-hint">
-        <input type="radio" id="${k}-no" name="${k}" value="no"><label for="${k}-no" data-t="choices.no"></label>
-        <input type="radio" id="${k}-yes" name="${k}" value="yes"><label for="${k}-yes" data-t="choices.yes"></label>
-      </div>`;
-  });
-  document.querySelectorAll('[data-rate]').forEach((q) => {
-    const k = q.dataset.rate;
-    q.innerHTML = `
-      <div class="q-text"><label class="q-label" for="rate-${k}" data-t="rates.${k}.label"></label></div>
-      <div class="field"><span class="pre">€</span><input id="rate-${k}" type="number" inputmode="decimal" min="0" step="any"><span class="unit" data-t="rates.${k}.unit"></span></div>
-      <p class="err" hidden data-t="errors.price"></p>`;
-  });
-
-  // Put the text into the page
-  document.title = t('page.title');
-  document.querySelector('meta[name="description"]').content = t('page.description');
-  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
-  document.querySelectorAll('[data-t-html]').forEach((el) => { el.innerHTML = t(el.dataset.tHtml); });
-  document.querySelectorAll('[data-t-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.tLabel)); });
-  document.querySelectorAll('[data-t-list]').forEach((el) => {
-    const path = el.dataset.tList;
-    const items = path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), TEXT);
-    el.innerHTML = Array.isArray(items) ? items.map((s) => `<li>${s}</li>`).join('') : `<li>[${esc(path)}]</li>`;
-  });
 
   // ---- Prices and calculations ----
   const DEFAULT_RATES = { storage: 150, archive: 50, cpu: 20, gpu: 250, secure: 2500, hosting: 200, support: 75 };
@@ -367,7 +402,7 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   const num = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 });
   const yrs = (n) => (n === 1 ? t('duration.one') : t('duration.many', { n: num.format(n) }));
 
-  // One entry per cost line; its name and explanation are under costs.<key> in text.js.
+  // One entry per cost line; its name and explanation are under costs.<key> in _data/text.yml.
   // `vars` gives the values for the {placeholders}, or nothing when the cost does not apply.
   const SERVICES = [
     { key: 'storage',
@@ -545,5 +580,6 @@ form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   render();
 })();
 </script>
+{% endraw %}
 </body>
 </html>
